@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presupuesto de nuestro viaje</title>
+<meta name="claude:search" content="Presupuesto interactivo de un viaje por carretera en pareja con mascotas. Una furgoneta ilustrada lleva una maleta por cada gasto: hospedaje, mascotas, gasolina y comidas. Se ajustan los montos, se marca lo pagado, se reparte quién paga qué y se gira una ruleta para decidir tareas. Calculadora de gastos de viaje, colorida y divertida.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd046,#24183f);--ink:light-dark(#2b1a3a,#fff3da);--sky1:light-dark(#63c9e6,#1a1238);--sky2:light-dark(#fff0c2,#7a3f78);--far:light-dark(#9fd9cf,#4a2f66);--near:light-dark(#3fae8f,#2f2352);--sun:light-dark(#fff7d6,#fdf0c4);--field:light-dark(#fff,#382957);--two:light-dark(#f2553d,#a5304a);--road:light-dark(#3a2f4d,#120c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,svg text{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5.5vw,52px);max-width:11em}
+h2{font-size:clamp(28px,4vw,40px)}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:linear-gradient(var(--sky1),var(--sky2) 85%);overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end;padding-top:28px}
+.big{font-size:clamp(56px,10vw,88px);font-variant-numeric:tabular-nums}
+.tot p:last-child{font-weight:700}
+#scene{display:block;width:100%;height:clamp(350px,52vw,440px);overflow:visible}
+.pet,.bag{cursor:pointer}
+.pet:focus-visible,.bag:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bag rect{transition:height .3s,y .3s}
+.go .wheel{animation:spin .5s linear infinite;transform-box:fill-box;transform-origin:center}
+.go #van{animation:hop .28s ease-in-out infinite alternate}
+.go #dash{animation:dash .35s linear infinite}
+.go #hills{animation:hills 3s ease-in-out}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hop{to{transform:translateY(-5px)}}
+@keyframes dash{to{transform:translateX(-80px)}}
+@keyframes hills{50%{transform:translateX(-160px)}}
+.bar{background:var(--road);color:#fff;padding-block:14px}
+.bar .w{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 20px;border:0;border-radius:99px;background:#ffd046;color:#2b1a3a;font-weight:800;cursor:pointer}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2f8fd0;outline-offset:2px}
+section{padding-block:clamp(32px,5vw,60px)}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) 118px 148px 100px;gap:8px 20px;align-items:center;padding-block:16px;border-bottom:2px solid var(--ink)}
+.row b{font-size:20px;display:block;line-height:1.2}
+.row i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:8px;vertical-align:-2px;border:2px solid #2b1a3a}
+.row small{font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:#f2553d;margin:0}
+input[type=number],input[type=text],select{min-height:44px;width:100%;border:2px solid var(--ink);border-radius:12px;background:var(--field);padding:6px 10px;font-weight:700}
+.amt{position:relative}.amt span{position:absolute;right:12px;top:10px;font-weight:800}
+.amt input{padding-right:30px;appearance:textfield;-moz-appearance:textfield}
+.amt input::-webkit-inner-spin-button{display:none}
+.amt output{font-weight:800;font-size:20px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+.ck input{width:24px;height:24px;accent-color:#f2553d;margin:0;flex:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px 18px}
+.st{display:flex;align-items:center;gap:8px;font-weight:700}
+.st button{width:44px;padding:0;font-size:22px;background:var(--ink);color:var(--bg)}
+.st output{min-width:1.2em;text-align:center;font-size:20px;font-weight:800}
+.under{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;padding-top:20px}
+.under label{font-weight:700}.under select{display:block;width:210px}
+.plain{background:none;color:var(--ink);border:2px solid var(--ink)}
+.two{background:var(--two);color:light-dark(#2b1a3a,#fff3da)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px clamp(32px,6vw,80px)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.names label{font-weight:700}
+.names .big{font-size:clamp(34px,6vw,52px);margin-top:10px}
+.split{height:36px;border-radius:12px;overflow:hidden;display:flex;margin:18px 0;border:3px solid #2b1a3a;background:#8fb4ff}
+.split div{background:#ffd046;transition:width .3s}
+.two input{color:var(--ink)}
+.rul{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:20px}
+.whl{position:relative;width:230px;flex:none}
+.whl svg{display:block;width:100%;transition:transform 2.6s cubic-bezier(.15,.8,.2,1)}
+.whl::after{content:"";position:absolute;top:-8px;left:50%;margin-left:-13px;border:13px solid transparent;border-top:24px solid #2b1a3a;border-bottom:0}
+.rul>div:last-child{flex:1 1 180px}
+#res{font-size:20px;font-weight:800;min-height:3.2em;line-height:1.35;margin-bottom:12px}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) 118px}.row .ctl{grid-column:1/-1;order:3}.row .who{order:4}.row .ck{order:5}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w top">
+  <h1>Presupuesto de nuestro viaje</h1>
+  <div class="tot"><p class="big" id="total">548 €</p><p id="each"></p></div>
+ </div>
+ <svg id="scene" viewBox="0 0 480 440" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Furgoneta con una maleta por cada gasto en el techo">
+  <circle cx="30" cy="110" r="46" fill="var(--sun)"/>
+  <g id="hills">
+   <path d="M-1400 400V290Q-1150 190-900 290T-400 280T60 270T520 280T1000 260T1500 290T2000 270V400Z" fill="var(--far)"/>
+   <path d="M-1400 400V340Q-1200 270-950 345T-450 330T0 345T450 325T950 345T1450 325T2000 345V400Z" fill="var(--near)"/>
+  </g>
+  <rect x="-1400" y="385" width="3400" height="80" fill="var(--road)"/>
+  <path id="dash" d="M-1400 425H2100" stroke="#ffd046" stroke-width="6" stroke-dasharray="44 36"/>
+  <ellipse cx="240" cy="408" rx="205" ry="9" fill="#0005"/>
+  <g id="van">
+   <g id="bags"></g>
+   <path d="M66 214H374" stroke="#2b1a3a" stroke-width="7" stroke-linecap="round"/>
+   <path d="M44 250Q44 220 74 220H352Q376 220 388 242L414 298Q438 304 438 326V372Q438 386 424 386H58Q44 386 44 372Z" fill="#f2553d"/>
+   <path d="M44 318H436Q438 322 438 326V372Q438 386 424 386H58Q44 386 44 372Z" fill="#fff3da"/>
+   <path d="M44 362H438V372Q438 386 424 386H58Q44 386 44 372Z" fill="#dcc7a6"/>
+   <g fill="#bfeaf5" stroke="#2b1a3a" stroke-width="4"><rect x="62" y="238" width="96" height="66" rx="12"/><rect x="170" y="238" width="96" height="66" rx="12"/><path d="M290 238H346Q362 238 369 250L394 304H278V250Q278 238 290 238Z"/></g>
+   <g><circle cx="306" cy="276" r="16" fill="#c98a5e"/><path d="M289 278Q286 256 306 256T323 272Q306 264 299 270Z" fill="#3a2236"/><path d="M288 302Q290 291 306 291T324 302Z" fill="#3b7dd8"/>
+   <circle cx="347" cy="276" r="16" fill="#e8b48c"/><path d="M330 279Q326 256 347 256T364 272Q349 263 340 270Z" fill="#7a3b1e"/><path d="M329 302Q331 291 347 291T365 302Z" fill="#6fd6c0"/>
+   <g fill="#2b1a3a"><circle cx="314" cy="277" r="2"/><circle cx="355" cy="277" r="2"/></g></g>
+   <g id="pets"></g>
+   <path d="M272 318V376" stroke="#2b1a3a55" stroke-width="3"/><path d="M284 334H304" stroke="#2b1a3a" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="425" cy="335" r="10" fill="#ffd046" stroke="#2b1a3a" stroke-width="3"/>
+   <g id="w1"><g class="wheel"><circle cx="122" cy="384" r="29" fill="#2b1a3a"/><circle cx="122" cy="384" r="14" fill="#fff3da"/><path d="M122 372V396M110 384H134" stroke="#2b1a3a" stroke-width="4"/></g></g>
+   <g class="wheel"><circle cx="352" cy="384" r="29" fill="#2b1a3a"/><circle cx="352" cy="384" r="14" fill="#fff3da"/><path d="M352 372V396M340 384H364" stroke="#2b1a3a" stroke-width="4"/></g>
+  </g>
+ </svg>
+</header>
+<div class="bar"><div class="w"><button id="drive">¡Arrancar!</button><span id="say" role="status">Toca una mascota para cambiarla entre perro y gato.</span></div></div>
+
+<main>
+<section class="w">
+ <h2>Lo que llevamos en el techo</h2>
+ <p>Mueve los montos y verás crecer cada maleta. La gasolina y las comidas son aproximadas.</p>
+ <div id="rows"></div>
+ <div class="under">
+  <label for="buf">Colchón para imprevistos<select id="buf"><option value="0">Sin colchón</option><option value="10">Sumar 10 %</option><option value="20">Sumar 20 %</option></select></label>
+  <p id="paid" style="font-weight:800;font-size:20px" role="status"></p>
+  <button class="plain" id="reset">Volver a los montos originales</button>
+ </div>
+</section>
+
+<section class="two"><div class="w cols">
+ <div>
+  <h2>¿Cuánto pone cada quien?</h2>
+  <p>Escriban sus nombres y elijan arriba quién paga cada gasto.</p>
+  <div class="names">
+   <div><label for="n0">Nombre</label><input type="text" id="n0" maxlength="16"><p class="big" id="p0"></p></div>
+   <div><label for="n1">Nombre</label><input type="text" id="n1" maxlength="16"><p class="big" id="p1"></p></div>
+  </div>
+  <div class="split" aria-hidden="true"><div id="sp"></div></div>
+  <button id="copy">Copiar resumen</button> <span id="cp" role="status"></span>
+  <textarea id="txt" readonly hidden aria-label="Resumen" style="width:100%;height:170px;margin-top:12px;font:inherit"></textarea>
+ </div>
+ <div>
+  <h2>La ruleta decide</h2>
+  <p>Para lo que ningún presupuesto resuelve.</p>
+  <div class="rul"><div class="whl"><svg id="wheel" viewBox="-104 -104 208 208" aria-hidden="true"></svg></div>
+  <div><p id="res" role="status">¿A quién le tocará?</p><button id="spin">Girar</button></div></div>
+ </div>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),INK='#2b1a3a';
+const DEF=()=>({lod:190,gas:160,food:150,rate:12,pets:2,nights:2,buf:0,paid:{},who:{},sp:[0,1,0,1],n:['Persona 1','Persona 2']});
+const E=[{k:'lod',t:'Hospedaje',c:'#8fb4ff',d:'Total de la estadía'},{k:'pet',t:'Mascotas',c:'#ffab5c'},{k:'gas',t:'Gasolina',c:'#6fd6c0',d:'Aproximado'},{k:'food',t:'Comidas',c:'#ff9cc0'}];
+let S=DEF(),turn=0,timer;
+const eur=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v%1?2:0,minimumFractionDigits:v%1?2:0})+' €';
+const cost=k=>k==='pet'?S.rate*S.pets*S.nights:S[k];
+const name=i=>S.n[i].trim()||'Persona '+(i+1);
+const plural=(n,a)=>n+' '+a+(n===1?'':'s');
+
+$('rows').innerHTML=E.map(e=>`<div class="row"><div><b><i style="background:${e.c}"></i>${e.t}</b><small id="d-${e.k}">${e.d||''}</small></div>
+<div class="ctl">${e.k==='pet'?'<div class="steps">'+[['pets','mascotas'],['nights','noches']].map(([k,l])=>`<div class="st"><button data-s="${k}" data-v="-1" aria-label="Menos ${l}">−</button><output id="o-${k}"></output><button data-s="${k}" data-v="1" aria-label="Más ${l}">+</button>${l}</div>`).join('')+'</div>':`<input type="range" id="r-${e.k}" min="0" max="500" step="5" aria-label="${e.t}">`}</div>
+<div class="amt">${e.k==='pet'?'<output id="a-pet"></output>':`<input type="number" id="a-${e.k}" min="0" max="5000" inputmode="decimal" aria-label="${e.t} en euros"><span>€</span>`}</div>
+<select class="who" id="w-${e.k}" aria-label="Quién paga ${e.t}"><option value="h">A medias</option><option value="0"></option><option value="1"></option></select>
+<label class="ck"><input type="checkbox" id="c-${e.k}">Pagado</label></div>`).join('');
+
+const face=(cat,x,s,i)=>`<g class="pet" tabindex="0" role="button" data-i="${i}" aria-label="${cat?'Gato':'Perro'}, tocar para cambiar" transform="translate(${x} 276) scale(${s})">`+(cat
+?`<path d="M-24 28V-6L-22-30L-8-20H8L22-30L24-6V28Z" fill="#8a8399"/><path d="M-18-22L-10-16-19-8ZM18-22L10-16 19-8Z" fill="#ff9cc0"/><path d="M-4-20V-10M4-20V-10" stroke="${INK}" stroke-width="3"/><path d="M-30 6L-12 8M-30 14L-12 12M30 6L12 8M30 14L12 12" stroke="${INK}" stroke-width="1.5"/><path d="M-4 5H4L0 10Z" fill="#ff9cc0"/><path d="M0 10Q-4 16-8 12M0 10Q4 16 8 12" fill="none" stroke="${INK}" stroke-width="2"/>`
+:`<path d="M-22 28V-6Q-22-26 0-26T22-6V28Z" fill="#d99550"/><path d="M-16-22Q-34-22-31 8Q-22 12-17-6ZM16-22Q34-22 31 8Q22 12 17-6Z" fill="#8a4f22"/><ellipse cy="9" rx="13" ry="10" fill="#fff3da"/><ellipse cy="3" rx="5.5" ry="4" fill="${INK}"/><path d="M-4 13H4V20Q0 25-4 20Z" fill="#f2553d"/>`)
++`<circle cx="-9" cy="-4" r="3" fill="${INK}"/><circle cx="9" cy="-4" r="3" fill="${INK}"/></g>`;
+
+function sums(){const b=E.reduce((a,e)=>a+cost(e.k),0),x=Math.round(b*S.buf)/100;let a=x/2;
+ for(const e of E){const w=S.who[e.k]||'h';a+=w==='h'?cost(e.k)/2:w==='0'?cost(e.k):0}
+ return{b,x,t:b+x,a,z:b+x-a,p:E.reduce((q,e)=>q+(S.paid[e.k]?cost(e.k):0),0)}}
+
+function draw(){
+ const m=sums(),q=S.nights+1;
+ $('total').textContent=eur(m.t);$('each').textContent=eur(m.t/2)+' por persona si va a medias';
+ for(const e of E){const v=cost(e.k),r=$('r-'+e.k),a=$('a-'+e.k);
+  if(r){r.value=v;if(a!==document.activeElement)a.value=v}else a.textContent=eur(v);
+  const w=$('w-'+e.k);w.options[1].text=name(0);w.options[2].text=name(1);w.value=S.who[e.k]||'h';$('c-'+e.k).checked=!!S.paid[e.k]}
+ $('o-pets').textContent=S.pets;$('o-nights').textContent=S.nights;
+ $('d-pet').textContent=`${S.rate} € por noche × ${plural(S.pets,'mascota')} × ${plural(S.nights,'noche')}`;
+ $('d-food').textContent=`Unos ${eur(Math.round(S.food/2/q))} por persona al día, contando ${plural(q,'día')}`;
+ $('buf').value=S.buf;
+ $('paid').textContent=m.p>=m.b&&m.b?'¡Todo pagado! Solo falta salir.':`Pagado ${eur(m.p)}, faltan ${eur(m.t-m.p)}`;
+ [0,1].forEach(i=>{const n=$('n'+i);if(n!==document.activeElement)n.value=S.n[i];$('p'+i).textContent=eur(i?m.z:m.a)});
+ $('sp').style.width=(m.t?m.a/m.t*100:50)+'%';
+ // maletas: la altura sigue al monto
+ const L=E.map(e=>({...e,v:cost(e.k)}));if(m.x)L.push({k:'buf',t:'Imprevistos',c:'#c9b2ff',v:m.x});
+ const on=L.filter(e=>e.v>0),k=Math.min(.24,132/(m.t||1));let y=211;
+ $('bags').innerHTML=on.map((e,i)=>{const h=Math.max(24,e.v*k),x=84+[0,14,4,18,8][i],w=262-[0,22,10,30,18][i];y-=h+1;
+  return `<g class="bag" data-k="${e.k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${e.c}" stroke="${INK}" stroke-width="3"/><path d="M${x+14} ${y+2}V${y+h-2}M${x+w-14} ${y+2}V${y+h-2}" stroke="${INK}" stroke-width="3" opacity=".45"/><text x="${x+26}" y="${y+h/2+6}" font-size="18" fill="${INK}">${e.t}</text><text x="${x+w-26}" y="${y+h/2+6}" font-size="18" text-anchor="end" fill="${INK}">${S.paid[e.k]?'✓ ':''}${eur(e.v)}</text></g>`}).join('');
+ let P='';for(let i=0;i<S.pets;i++){const pair=S.pets>i%2+2;P+=face(S.sp[i],(i%2?218:110)+(pair?(i<2?-23:23):0),pair?.76:1,i)}
+ $('pets').innerHTML=P;
+}
+const save=()=>{try{localStorage.setItem('viaje',JSON.stringify(S))}catch{}};
+const go=()=>{draw();save()};
+const say=t=>$('say').textContent=t;
+
+$('rows').addEventListener('input',ev=>{const[a,k]=ev.target.id.split('-');
+ if(a==='r'||a==='a')S[k]=Math.min(5000,Math.max(0,+ev.target.value||0));
+ if(a==='w')S.who[k]=ev.target.value;
+ if(a==='c')S.paid[k]=ev.target.checked;go()});
+$('rows').addEventListener('focusout',draw);
+$('rows').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;
+ S[k]=Math.min(k==='pets'?4:14,Math.max(k==='pets'?0:1,S[k]+ +b.dataset.v));go()});
+$('buf').addEventListener('change',e=>{S.buf=+e.target.value;go()});
+[0,1].forEach(i=>$('n'+i).addEventListener('input',e=>{S.n[i]=e.target.value;go()}));
+$('reset').addEventListener('click',()=>{const{n,sp}=S;S={...DEF(),n,sp};go()});
+const flip=ev=>{const g=ev.target.closest('.pet');if(!g)return;const i=+g.dataset.i;S.sp[i]=S.sp[i]?0:1;say(S.sp[i]?'¡Miau! Exijo la ventana.':'¡Guau! ¿Ya llegamos?');go();$('pets').children[i].focus({preventScroll:true})};
+$('pets').addEventListener('click',flip);
+$('pets').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(e)}});
+$('bags').addEventListener('click',e=>{const g=e.target.closest('.bag');if(!g)return;const x=E.find(q=>q.k===g.dataset.k),v=x?cost(x.k):sums().x;say(`${x?x.t:'Imprevistos'}: ${eur(v)}, el ${Math.round(v/sums().t*100)} % del viaje.`)});
+const LINES=['¡Bip bip! ¿Alguien cerró la puerta de casa?','Primera parada: snacks.','Quien va de copiloto elige la música.','Faltan 5 minutos. Como hace 40 minutos.'];let li=0;
+$('drive').addEventListener('click',()=>{const s=$('scene');clearTimeout(timer);s.classList.remove('go');void s.getBoundingClientRect();s.classList.add('go');say(LINES[li++%LINES.length]);timer=setTimeout(()=>s.classList.remove('go'),3000)});
+
+const T=[['Música','elige la música'],['Helados','invita los helados'],['Volante','maneja el primer tramo'],['Paseo','saca a pasear a las mascotas'],['Cena','elige dónde cenar'],['Siesta','se gana una siesta']];
+const WC=['#ffd046','#8fb4ff','#ff9cc0','#6fd6c0','#ffab5c','#c9b2ff'];
+$('wheel').innerHTML=T.map((t,i)=>`<g transform="rotate(${i*60})"><path d="M0 0L-50-86.6A100 100 0 0 1 50-86.6Z" fill="${WC[i]}" stroke="${INK}" stroke-width="3"/><text y="-64" text-anchor="middle" font-size="18" fill="${INK}">${t[0]}</text></g>`).join('')+`<circle r="13" fill="${INK}"/>`;
+$('spin').addEventListener('click',()=>{const i=Math.floor(Math.random()*6),w=Math.random()<.5?0:1,b=$('spin');b.disabled=true;
+ turn=(Math.floor(turn/360)+5)*360-i*60;$('wheel').style.transform=`rotate(${turn}deg)`;$('res').textContent='Girando…';
+ setTimeout(()=>{$('res').textContent=`${name(w)} ${T[i][1]}.`;b.disabled=false},matchMedia('(prefers-reduced-motion:reduce)').matches?0:2600)});
+
+$('copy').addEventListener('click',async()=>{const m=sums();
+ const t=['Presupuesto de nuestro viaje',...E.map(e=>`${e.t}: ${eur(cost(e.k))}${S.paid[e.k]?' (pagado)':''}`),...(m.x?[`Imprevistos: ${eur(m.x)}`]:[]),`Total: ${eur(m.t)}`,`${name(0)}: ${eur(m.a)}`,`${name(1)}: ${eur(m.z)}`].join('\n');
+ try{await navigator.clipboard.writeText(t);$('cp').textContent='¡Copiado!'}catch{$('txt').hidden=false;$('txt').value=t;$('txt').select();$('cp').textContent='Copia el texto de abajo.'}});
+
+const start=d=>{let o=d&&d.n?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('viaje'))}catch{}if(o&&o.n)S={...DEF(),...o};draw()};
+draw();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
