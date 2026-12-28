@@ -7,13 +7,14 @@
 <meta name="claude:search" content="Presupuesto interactivo de un viaje por carretera en pareja con mascotas. Una furgoneta ilustrada lleva una maleta por cada gasto: hospedaje, mascotas, gasolina y comidas. Se ajustan los montos, se marca lo pagado, se reparte quién paga qué y se gira una ruleta para decidir tareas. Calculadora de gastos de viaje, colorida y divertida.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffd046,#24183f);--ink:light-dark(#2b1a3a,#fff3da);--sky1:light-dark(#63c9e6,#1a1238);--sky2:light-dark(#fff0c2,#7a3f78);--far:light-dark(#9fd9cf,#4a2f66);--near:light-dark(#3fae8f,#2f2352);--sun:light-dark(#fff7d6,#fdf0c4);--field:light-dark(#fff,#382957);--two:light-dark(#f2553d,#a5304a);--road:light-dark(#3a2f4d,#120c24)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffd046;--ink:#2b1a3a;--sky1:#63c9e6;--sky2:#fff0c2;--far:#9fd9cf;--near:#3fae8f;--sun:#fff7d6;--field:#fff;--two:#f2553d;--road:#3a2f4d;--on2:#2b1a3a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#24183f;--ink:#fff3da;--sky1:#1a1238;--sky2:#7a3f78;--far:#4a2f66;--near:#2f2352;--sun:#fdf0c4;--field:#382957;--two:#a5304a;--road:#120c24;--on2:#fff3da}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#24183f;--ink:#fff3da;--sky1:#1a1238;--sky2:#7a3f78;--far:#4a2f66;--near:#2f2352;--sun:#fdf0c4;--field:#382957;--two:#a5304a;--road:#120c24;--on2:#fff3da}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h1,h2,.big,svg text{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05}
 h1,h2,p{margin:0}
-h1{font-size:clamp(32px,5.5vw,52px);max-width:11em}
+h1{font-size:clamp(32px,5.5vw,52px);max-width:11em;flex:1 1 300px}
 h2{font-size:clamp(28px,4vw,40px)}
 .w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
 header{background:linear-gradient(var(--sky1),var(--sky2) 85%);overflow:hidden}
@@ -22,6 +23,8 @@ header{background:linear-gradient(var(--sky1),var(--sky2) 85%);overflow:hidden}
 .tot p:last-child{font-weight:700}
 #scene{display:block;width:100%;height:clamp(350px,52vw,440px);overflow:visible}
 .pet,.bag{cursor:pointer}
+button,select,label,.pet,.bag{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pet:focus,.bag:focus{outline:none}
 .pet:focus-visible,.bag:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .bag rect{transition:height .3s,y .3s}
 .go .wheel{animation:spin .5s linear infinite;transform-box:fill-box;transform-origin:center}
@@ -43,11 +46,13 @@ section{padding-block:clamp(32px,5vw,60px)}
 .row b{font-size:20px;display:block;line-height:1.2}
 .row i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:8px;vertical-align:-2px;border:2px solid #2b1a3a}
 .row small{font-size:14px}
-input[type=range]{width:100%;height:44px;accent-color:#f2553d;margin:0}
-input[type=number],input[type=text],select{min-height:44px;width:100%;border:2px solid var(--ink);border-radius:12px;background:var(--field);padding:6px 10px;font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:#f2553d;margin:0;touch-action:pan-y}
+input[type=text],select{min-height:44px;width:100%;border:2px solid var(--ink);border-radius:12px;background:var(--field);padding:6px 10px;font-weight:700}
 .amt{position:relative}.amt span{position:absolute;right:12px;top:10px;font-weight:800}
-.amt input{padding-right:30px;appearance:textfield;-moz-appearance:textfield}
-.amt input::-webkit-inner-spin-button{display:none}
+.amt input{padding-right:30px}
+select{-webkit-appearance:none;appearance:none;padding-right:34px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:7px 7px;background-position:right 18px center,right 11px center;background-repeat:no-repeat}
+#mini{position:fixed;z-index:5;top:0;left:0;right:0;display:none;justify-content:space-between;align-items:center;gap:12px;padding:8px max(16px,4vw);background:#3a2f4d;color:#fff;font-weight:700;pointer-events:none}
+#mini b{font:400 26px/1.1 "Lilita One",Nunito,sans-serif;color:#ffd046;white-space:nowrap}
 .amt output{font-weight:800;font-size:20px}
 label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
 .ck input{width:24px;height:24px;accent-color:#f2553d;margin:0;flex:none}
@@ -58,7 +63,7 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700
 .under{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;padding-top:20px}
 .under label{font-weight:700}.under select{display:block;width:210px}
 .plain{background:none;color:var(--ink);border:2px solid var(--ink)}
-.two{background:var(--two);color:light-dark(#2b1a3a,#fff3da)}
+.two{background:var(--two);color:var(--on2)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px clamp(32px,6vw,80px)}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .names label{font-weight:700}
@@ -69,14 +74,17 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700
 .rul{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:20px}
 .whl{position:relative;width:230px;flex:none}
 .whl svg{display:block;width:100%;transition:transform 2.6s cubic-bezier(.15,.8,.2,1)}
-.whl::after{content:"";position:absolute;top:-8px;left:50%;margin-left:-13px;border:13px solid transparent;border-top:24px solid #2b1a3a;border-bottom:0}
+.whl::after{content:"";position:absolute;top:-8px;left:50%;margin-left:-13px;border:13px solid transparent;border-top:24px solid var(--on2);border-bottom:0}
 .rul>div:last-child{flex:1 1 180px}
 #res{font-size:20px;font-weight:800;min-height:3.2em;line-height:1.35;margin-bottom:12px}
-@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) 118px}.row .ctl{grid-column:1/-1;order:3}.row .who{order:4}.row .ck{order:5}}
+@media(max-width:860px){#mini.on{display:flex}html{scroll-padding-top:64px}.row{grid-template-columns:minmax(0,1fr) 118px}.row .ctl{grid-column:1/-1;order:3}.row .who{order:4}.row .ck{order:5}}
+@media(max-height:500px) and (orientation:landscape){.top{padding-top:14px}h1{font-size:30px}.big{font-size:44px}#scene{height:290px}}
+@media(max-width:600px){.bar .w{display:grid}#say{min-height:3em}.bar button,#spin,#copy,#reset{width:100%}.under label,.under select{width:100%}.rul{justify-content:center}.rul>div:last-child{flex-basis:100%;text-align:center}#res{min-height:2.7em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="mini" aria-hidden="true"><b></b><span></span></div>
 <header>
  <div class="w top">
   <h1>Presupuesto de nuestro viaje</h1>
@@ -128,8 +136,8 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700
   <h2>¿Cuánto pone cada quien?</h2>
   <p>Escriban sus nombres y elijan arriba quién paga cada gasto.</p>
   <div class="names">
-   <div><label for="n0">Nombre</label><input type="text" id="n0" maxlength="16"><p class="big" id="p0"></p></div>
-   <div><label for="n1">Nombre</label><input type="text" id="n1" maxlength="16"><p class="big" id="p1"></p></div>
+   <div><label for="n0">Nombre</label><input type="text" id="n0" maxlength="16" autocomplete="off" enterkeyhint="done"><p class="big" id="p0"></p></div>
+   <div><label for="n1">Nombre</label><input type="text" id="n1" maxlength="16" autocomplete="off" enterkeyhint="done"><p class="big" id="p1"></p></div>
   </div>
   <div class="split" aria-hidden="true"><div id="sp"></div></div>
   <button id="copy">Copiar resumen</button> <span id="cp" role="status"></span>
@@ -156,11 +164,11 @@ const plural=(n,a)=>n+' '+a+(n===1?'':'s');
 
 $('rows').innerHTML=E.map(e=>`<div class="row"><div><b><i style="background:${e.c}"></i>${e.t}</b><small id="d-${e.k}">${e.d||''}</small></div>
 <div class="ctl">${e.k==='pet'?'<div class="steps">'+[['pets','mascotas'],['nights','noches']].map(([k,l])=>`<div class="st"><button data-s="${k}" data-v="-1" aria-label="Menos ${l}">−</button><output id="o-${k}"></output><button data-s="${k}" data-v="1" aria-label="Más ${l}">+</button>${l}</div>`).join('')+'</div>':`<input type="range" id="r-${e.k}" min="0" max="500" step="5" aria-label="${e.t}">`}</div>
-<div class="amt">${e.k==='pet'?'<output id="a-pet"></output>':`<input type="number" id="a-${e.k}" min="0" max="5000" inputmode="decimal" aria-label="${e.t} en euros"><span>€</span>`}</div>
+<div class="amt">${e.k==='pet'?'<output id="a-pet"></output>':`<input type="text" id="a-${e.k}" maxlength="8" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="${e.t} en euros"><span>€</span>`}</div>
 <select class="who" id="w-${e.k}" aria-label="Quién paga ${e.t}"><option value="h">A medias</option><option value="0"></option><option value="1"></option></select>
 <label class="ck"><input type="checkbox" id="c-${e.k}">Pagado</label></div>`).join('');
 
-const face=(cat,x,s,i)=>`<g class="pet" tabindex="0" role="button" data-i="${i}" aria-label="${cat?'Gato':'Perro'}, tocar para cambiar" transform="translate(${x} 276) scale(${s})">`+(cat
+const face=(cat,x,s,i)=>`<g class="pet" tabindex="0" role="button" data-i="${i}" aria-label="${cat?'Gato':'Perro'}, tocar para cambiar" transform="translate(${x} 276) scale(${s})"><rect x="${s<1?-29:-46}" y="-44" width="${s<1?58:92}" height="${s<1?86:80}" fill="transparent"/>`+(cat
 ?`<path d="M-24 28V-6L-22-30L-8-20H8L22-30L24-6V28Z" fill="#8a8399"/><path d="M-18-22L-10-16-19-8ZM18-22L10-16 19-8Z" fill="#ff9cc0"/><path d="M-4-20V-10M4-20V-10" stroke="${INK}" stroke-width="3"/><path d="M-30 6L-12 8M-30 14L-12 12M30 6L12 8M30 14L12 12" stroke="${INK}" stroke-width="1.5"/><path d="M-4 5H4L0 10Z" fill="#ff9cc0"/><path d="M0 10Q-4 16-8 12M0 10Q4 16 8 12" fill="none" stroke="${INK}" stroke-width="2"/>`
 :`<path d="M-22 28V-6Q-22-26 0-26T22-6V28Z" fill="#d99550"/><path d="M-16-22Q-34-22-31 8Q-22 12-17-6ZM16-22Q34-22 31 8Q22 12 17-6Z" fill="#8a4f22"/><ellipse cy="9" rx="13" ry="10" fill="#fff3da"/><ellipse cy="3" rx="5.5" ry="4" fill="${INK}"/><path d="M-4 13H4V20Q0 25-4 20Z" fill="#f2553d"/>`)
 +`<circle cx="-9" cy="-4" r="3" fill="${INK}"/><circle cx="9" cy="-4" r="3" fill="${INK}"/></g>`;
@@ -173,7 +181,7 @@ function draw(){
  const m=sums(),q=S.nights+1;
  $('total').textContent=eur(m.t);$('each').textContent=eur(m.t/2)+' por persona si va a medias';
  for(const e of E){const v=cost(e.k),r=$('r-'+e.k),a=$('a-'+e.k);
-  if(r){r.value=v;if(a!==document.activeElement)a.value=v}else a.textContent=eur(v);
+  if(r){r.value=v;if(a!==document.activeElement)a.value=String(v).replace('.',',')}else a.textContent=eur(v);
   const w=$('w-'+e.k);w.options[1].text=name(0);w.options[2].text=name(1);w.value=S.who[e.k]||'h';$('c-'+e.k).checked=!!S.paid[e.k]}
  $('o-pets').textContent=S.pets;$('o-nights').textContent=S.nights;
  $('d-pet').textContent=`${S.rate} € por noche × ${plural(S.pets,'mascota')} × ${plural(S.nights,'noche')}`;
@@ -181,11 +189,12 @@ function draw(){
  $('buf').value=S.buf;
  $('paid').textContent=m.p>=m.b&&m.b?'¡Todo pagado! Solo falta salir.':`Pagado ${eur(m.p)}, faltan ${eur(m.t-m.p)}`;
  [0,1].forEach(i=>{const n=$('n'+i);if(n!==document.activeElement)n.value=S.n[i];$('p'+i).textContent=eur(i?m.z:m.a)});
+ $('mini').firstChild.textContent=eur(m.t);$('mini').lastChild.textContent=eur(m.t/2)+' c/u a medias';
  $('sp').style.width=(m.t?m.a/m.t*100:50)+'%';
  // maletas: la altura sigue al monto
  const L=E.map(e=>({...e,v:cost(e.k)}));if(m.x)L.push({k:'buf',t:'Imprevistos',c:'#c9b2ff',v:m.x});
- const on=L.filter(e=>e.v>0),k=Math.min(.24,132/(m.t||1));let y=211;
- $('bags').innerHTML=on.map((e,i)=>{const h=Math.max(24,e.v*k),x=84+[0,14,4,18,8][i],w=262-[0,22,10,30,18][i];y-=h+1;
+ const on=L.filter(e=>e.v>0),k=Math.min(.11,(190-29*on.length)/(m.t||1));let y=211;
+ $('bags').innerHTML=on.map((e,i)=>{const h=28+e.v*k,x=84+[0,14,4,18,8][i],w=262-[0,22,10,30,18][i];y-=h+1;
   return `<g class="bag" data-k="${e.k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${e.c}" stroke="${INK}" stroke-width="3"/><path d="M${x+14} ${y+2}V${y+h-2}M${x+w-14} ${y+2}V${y+h-2}" stroke="${INK}" stroke-width="3" opacity=".45"/><text x="${x+26}" y="${y+h/2+6}" font-size="18" fill="${INK}">${e.t}</text><text x="${x+w-26}" y="${y+h/2+6}" font-size="18" text-anchor="end" fill="${INK}">${S.paid[e.k]?'✓ ':''}${eur(e.v)}</text></g>`}).join('');
  let P='';for(let i=0;i<S.pets;i++){const pair=S.pets>i%2+2;P+=face(S.sp[i],(i%2?218:110)+(pair?(i<2?-23:23):0),pair?.76:1,i)}
  $('pets').innerHTML=P;
@@ -194,8 +203,13 @@ const save=()=>{try{localStorage.setItem('viaje',JSON.stringify(S))}catch{}};
 const go=()=>{draw();save()};
 const say=t=>$('say').textContent=t;
 
+const num=t=>{t=t.replace(/[^\d.,]/g,'').replace(/[.,](?=\d{3}(\D|$))/g,'').replace(',','.');return Math.min(5000,Math.round((parseFloat(t)||0)*100)/100)};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=text]'))e.target.blur()});
+// si el dedo solo quería desplazar la página, el monto vuelve a su valor
+let held;$('rows').addEventListener('pointerdown',e=>{held=e.target.type==='range'?{k:e.target.id.slice(2),v:S[e.target.id.slice(2)]}:null});
+$('rows').addEventListener('pointercancel',()=>{if(held){S[held.k]=held.v;held=null;go()}});
 $('rows').addEventListener('input',ev=>{const[a,k]=ev.target.id.split('-');
- if(a==='r'||a==='a')S[k]=Math.min(5000,Math.max(0,+ev.target.value||0));
+ if(a==='r'||a==='a')S[k]=num(ev.target.value);
  if(a==='w')S.who[k]=ev.target.value;
  if(a==='c')S.paid[k]=ev.target.checked;go()});
 $('rows').addEventListener('focusout',draw);
@@ -204,10 +218,11 @@ $('rows').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if
 $('buf').addEventListener('change',e=>{S.buf=+e.target.value;go()});
 [0,1].forEach(i=>$('n'+i).addEventListener('input',e=>{S.n[i]=e.target.value;go()}));
 $('reset').addEventListener('click',()=>{const{n,sp}=S;S={...DEF(),n,sp};go()});
-const flip=ev=>{const g=ev.target.closest('.pet');if(!g)return;const i=+g.dataset.i;S.sp[i]=S.sp[i]?0:1;say(S.sp[i]?'¡Miau! Exijo la ventana.':'¡Guau! ¿Ya llegamos?');go();$('pets').children[i].focus({preventScroll:true})};
+const flip=ev=>{const g=ev.target.closest('.pet');if(!g)return;const i=+g.dataset.i;S.sp[i]=S.sp[i]?0:1;say(S.sp[i]?'¡Miau! Exijo la ventana.':'¡Guau! ¿Ya llegamos?');go();if(ev.type==='keydown')$('pets').children[i].focus({preventScroll:true})};
 $('pets').addEventListener('click',flip);
 $('pets').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(e)}});
 $('bags').addEventListener('click',e=>{const g=e.target.closest('.bag');if(!g)return;const x=E.find(q=>q.k===g.dataset.k),v=x?cost(x.k):sums().x;say(`${x?x.t:'Imprevistos'}: ${eur(v)}, el ${Math.round(v/sums().t*100)} % del viaje.`)});
+if(window.IntersectionObserver){const seen=new IntersectionObserver(([e])=>$('mini').classList.toggle('on',!e.isIntersecting));seen.observe($('total'))}
 const LINES=['¡Bip bip! ¿Alguien cerró la puerta de casa?','Primera parada: snacks.','Quien va de copiloto elige la música.','Faltan 5 minutos. Como hace 40 minutos.'];let li=0;
 $('drive').addEventListener('click',()=>{const s=$('scene');clearTimeout(timer);s.classList.remove('go');void s.getBoundingClientRect();s.classList.add('go');say(LINES[li++%LINES.length]);timer=setTimeout(()=>s.classList.remove('go'),3000)});
 
